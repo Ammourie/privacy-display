@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+import os, subprocess, sys
+root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, root)
+if "--with-tray" in sys.argv:
+    subprocess.Popen([sys.executable, os.path.join(root, "bin", "privacy-display-tray")], start_new_session=True)
+from privacy_display.daemon import main
+main()
